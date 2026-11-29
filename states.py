@@ -5,5 +5,5 @@ class CategoryState(StatesGroup):
 
 class ExpenseState(StatesGroup):
     choosing_category = State()
-    amount = State()
-    name = State()
+    entering_name = State()
+    entering_amount = State()
