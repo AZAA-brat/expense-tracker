@@ -8,10 +8,13 @@ from storage.scheme.database import init_db
 import handlers.start as start
 import handlers.category.s_category as category
 import handlers.category.categories as categories
-import handlers.expenses as expenses
+import handlers.expenses.entry as entry
+import handlers.expenses.category_handler as category_handler
+import handlers.expenses.name_handler as name_handler
+import handlers.expenses.amount_handler as amount_handler
 init_db()
 setup_logger()
-dp.include_routers(start.router, category.router, categories.router, expenses.router)
+dp.include_routers(start.router, category.router, categories.router, entry.router, category_handler.router, name_handler.router, amount_handler.router)
 logger = logging.getLogger(__name__)
 
 async def main():
