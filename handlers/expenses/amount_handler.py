@@ -1,8 +1,10 @@
 from config import logger, SAMARKAND
 from datetime import datetime
 from storage.expenses.add import add_expense
+from storage.categories.get_one import get_one_category
 from functions.rate import get_cbu_rate
 import sqlite3
+import math
 from aiogram.fsm.context import FSMContext
 from aiogram import types, F, Router
 from states import ExpenseState
@@ -15,17 +17,19 @@ async def save_amount(message: types.Message, state: FSMContext):
     try:
         amount = float(raw_amount)
     except ValueError:
-        logger.error("User put incorrect value")
         await message.answer(INVALID_NUMBER, parse_mode="HTML")
         return
-    if amount < 0:
+    if not math.isfinite(amount):
+        await message.answer(INVALID_NUMBER, parse_mode="HTML")
+        return
+    if amount <= 0:
         await message.answer(EMPTY_INPUT_MESSAGE, parse_mode="HTML")
         return
     data = await state.get_data()
     category_id = data["category_id"]
     name = data["name"]
-
     date = datetime.now(SAMARKAND).date()
+    category_name = get_one_category(category_id)
     try:
         rate = get_cbu_rate(date)
     except RuntimeError:
@@ -33,23 +37,21 @@ async def save_amount(message: types.Message, state: FSMContext):
         await message.answer(TIMEOUT_ERROR, parse_mode="HTML")
         return
     try:
-        expense_id = add_expense(category_id, amount, rate, name)
+        add_expense(category_id, amount, rate, name)
     except ValueError:
-        logger.error("User put incorrect value")
         await message.answer(INVALID_NUMBER, parse_mode="HTML")
         return
     except sqlite3.IntegrityError:
         logger.error("Couldn't save data to database", exc_info=True)
         await message.answer(INTEGRITYERROR, parse_mode="HTML")
         return
-
-    usd_amount = amount / rate
-
+    usd = amount / rate
+    usd_amount = round(usd, 2)
     await state.clear()
     await message.answer(
         f"Expense saved!\n"
         f"Expense: {name}\n"
-        f"Category: {category_id}\n"
+        f"Category: {category_name}\n"
         f"Amount: {amount} Soms\n"
         f"Amount in usd: {usd_amount} Dollars\n"
     )
