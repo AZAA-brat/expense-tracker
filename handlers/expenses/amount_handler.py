@@ -13,7 +13,7 @@ router = Router()
 
 @router.message(ExpenseState.entering_amount, F.text)
 async def save_amount(message: types.Message, state: FSMContext):
-    raw_amount = message.text.strip().replace(" ", "").replace(",", "")
+    raw_amount = message.text.strip().replace(" ", "").replace(",", "").replace(".", "")
     try:
         amount = float(raw_amount)
     except ValueError:
