@@ -5,3 +5,6 @@ class CategoryCB(CallbackData, prefix="category"):
 
 class ReportsCB(CallbackData, prefix="period"):
     period:  str
+
+class ChartsCB(CallbackData, prefix="kind"):
+    kind: str
