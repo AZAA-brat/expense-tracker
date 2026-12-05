@@ -16,9 +16,10 @@ import handlers.reports.periods as periods
 import handlers.reports.entry_level as entry_level
 import handlers.charts.charts_entry as charts_entry
 import handlers.charts.kinds as kinds
+import handlers.charts.line_graph as line_graph
 init_db()
 setup_logger()
-dp.include_routers(start.router, category.router, categories.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router)
+dp.include_routers(start.router, category.router, categories.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router, line_graph.router)
 logger = logging.getLogger(__name__)
 
 async def main():
