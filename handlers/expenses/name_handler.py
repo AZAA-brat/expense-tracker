@@ -1,6 +1,6 @@
 from aiogram import F, types, Router
 from aiogram.fsm.context import FSMContext
-from states import ExpenseState
+from utils.states import ExpenseState
 from utils.phrases import AMOUNT_EXPENSE, EMPTY_INPUT_MESSAGE
 
 router = Router()

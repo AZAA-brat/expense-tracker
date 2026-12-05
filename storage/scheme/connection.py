@@ -1,4 +1,4 @@
-from config import DB_PATH
+from utils.config import DB_PATH
 import sqlite3
 
 def get_connection():

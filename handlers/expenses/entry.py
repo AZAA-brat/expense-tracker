@@ -1,7 +1,7 @@
 from aiogram.fsm.context import FSMContext
 from aiogram import types, F, Router
 from functions.views.for_expenses import show_category_for_expenses
-from states import ExpenseState
+from utils.states import ExpenseState
 from utils.phrases import ADD_EXPENSE
 router = Router()
 @router.message(F.text == ADD_EXPENSE)

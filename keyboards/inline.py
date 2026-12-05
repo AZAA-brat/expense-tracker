@@ -1,6 +1,6 @@
 from aiogram.types import InlineKeyboardMarkup
 from aiogram import types
-from keyboards.callbacks import ReportsCB, ChartsCB
+from utils.callbacks import ReportsCB, ChartsCB
 from utils.phrases import DAY, WEEK, MONTH, YEAR, PIE, CHART
 
 reports_kb = InlineKeyboardMarkup(inline_keyboard=[

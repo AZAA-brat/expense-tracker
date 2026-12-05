@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from config import SAMARKAND
+from utils.config import SAMARKAND
 
 def period_range(period, reference_date=None):
     tz = SAMARKAND

@@ -1,5 +1,5 @@
-from keyboards.callbacks import CategoryCB
-from states import ExpenseState
+from utils.callbacks import CategoryCB
+from utils.states import ExpenseState
 from aiogram.types import CallbackQuery
 from utils.phrases import ASK_EXPENSE
 from aiogram.fsm.context import FSMContext

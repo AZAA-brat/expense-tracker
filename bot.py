@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 load_dotenv()
-from config import bot, dp
-from logging_config import setup_logger
+from utils.config import bot, dp
+from utils.logging_config import setup_logger
 import logging
 import asyncio
 from storage.scheme.database import init_db

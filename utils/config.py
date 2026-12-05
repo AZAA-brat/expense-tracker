@@ -7,7 +7,7 @@ import logging
 
 CBU_URL = "https://cbu.uz/en/arkhiv-kursov-valyut/json/{currency}/{date}/"
 SAMARKAND = ZoneInfo("Asia/Tashkent")
-DB_PATH="tracker.db"
+DB_PATH= "../tracker.db"
 bot_token = os.getenv("BOT_TOKEN")
 logger = logging.getLogger(__name__)
 bot = Bot(token=bot_token)

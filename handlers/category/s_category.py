@@ -1,7 +1,7 @@
 from aiogram import F, types, Router
 from aiogram.fsm.context import FSMContext
 from utils.phrases import ADD_CATEGORY, CATEGORY_FROM_USER, CATEGORY_NAME_EMPTY, CATEGORY_ALREADY_EXISTS, CATEGORY_CREATED
-from states import CategoryState
+from utils.states import CategoryState
 from storage.categories.add import add_category
 router = Router()
 

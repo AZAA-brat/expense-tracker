@@ -1,4 +1,4 @@
-from config import logger, SAMARKAND
+from utils.config import logger, SAMARKAND
 from datetime import datetime
 from storage.expenses.add import add_expense
 from storage.categories.get_one import get_one_category
@@ -7,7 +7,7 @@ import sqlite3
 import math
 from aiogram.fsm.context import FSMContext
 from aiogram import types, F, Router
-from states import ExpenseState
+from utils.states import ExpenseState
 from utils.phrases import INVALID_NUMBER, EMPTY_INPUT_MESSAGE, TIMEOUT_ERROR, INTEGRITYERROR
 router = Router()
 

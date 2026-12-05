@@ -1,10 +1,10 @@
 from aiogram import Router
 from aiogram.types import CallbackQuery
-from keyboards.callbacks import ReportsCB
+from utils.callbacks import ReportsCB
 from storage.reports.day import totals_by_day
 from storage.reports.total import total_by_period
 from functions.period import period_range
-from config import logger
+from utils.config import logger
 
 router = Router()
 @router.callback_query(ReportsCB.filter())

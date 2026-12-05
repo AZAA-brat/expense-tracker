@@ -2,7 +2,7 @@ from storage.categories.list import list_categories
 from aiogram.types import Message
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 from utils.phrases import NO_CATEGORIES, CATEGORY_CHOICE
-from keyboards.callbacks import CategoryCB
+from utils.callbacks import CategoryCB
 
 async def show_category_for_expenses(message: Message) -> None:
     categories = list_categories()

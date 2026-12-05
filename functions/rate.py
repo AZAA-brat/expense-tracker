@@ -1,6 +1,6 @@
 import requests
 from datetime import date, timedelta
-from config import CBU_URL
+from utils.config import CBU_URL
 
 def get_cbu_rate(expense_date: date) -> float:
     current_date = expense_date
