@@ -1,6 +1,6 @@
 from storage.scheme.connection import get_connection
 
-def total_expense(start, end):
+def totals_by_category(start, end):
     cnn = get_connection()
     try:
         rows = cnn.execute(
