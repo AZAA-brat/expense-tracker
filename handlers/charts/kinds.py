@@ -1,7 +1,7 @@
 from aiogram import Router
 from aiogram.types import CallbackQuery
 from utils.callbacks import ChartsCB
-from keyboards.inline import period_keyboard
+from keyboards.funcs.func_kbs import period_keyboard
 from utils.phrases import REPORTS_CHOICE
 
 router = Router()

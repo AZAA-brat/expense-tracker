@@ -12,3 +12,10 @@ class ChartsCB(CallbackData, prefix="chart"):
 class PeriodCB(CallbackData, prefix="time"):
     kind: str
     period: str
+
+class ExpenseListCB(CallbackData, prefix="explist"):
+    period: str
+
+class ExpenseCB(CallbackData, prefix="expense"):
+    expense_id: int
+    action: str
