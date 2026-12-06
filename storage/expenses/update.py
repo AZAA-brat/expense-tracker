@@ -15,7 +15,7 @@ def update_expense(new_expense, expense_id):
         )
         row = cursor.fetchone()
         if row is None:
-            return False
+            return None
         rate = row[0]
         usd_amount = round(new_expense / rate, 6)
         cursor.execute(
@@ -27,6 +27,6 @@ def update_expense(new_expense, expense_id):
             (new_expense, usd_amount, expense_id),
         )
         cnn.commit()
-        return cursor.rowcount > 0
+        return usd_amount if cursor.rowcount > 0 else None
     finally:
         cnn.close()

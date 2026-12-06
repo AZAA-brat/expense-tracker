@@ -7,3 +7,4 @@ class ExpenseState(StatesGroup):
     choosing_category = State()
     entering_name = State()
     entering_amount = State()
+    editing_amount = State()
