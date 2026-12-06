@@ -18,9 +18,12 @@ import handlers.charts.kinds as kinds
 import handlers.charts.line_graph as line_graph
 import handlers.expenses.configuration.expense_period as expense_period
 import handlers.expenses.configuration.period_handler as period_handler
+import handlers.expenses.configuration.deletor as deletor
+import handlers.expenses.configuration.editor as editor
+import handlers.expenses.configuration.finish as finish
 init_db()
 setup_logger()
-dp.include_routers(start.router, category.router, categories.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router, line_graph.router, expense_period.router, period_handler.router)
+dp.include_routers(start.router, category.router, categories.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router, line_graph.router, expense_period.router, period_handler.router, deletor.router, editor.router, finish.router)
 
 async def main():
     await dp.start_polling(bot)
