@@ -10,6 +10,6 @@ def count_category_expenses(category_id):
             """,
             (category_id,),
         )
-        return cursor.fetchone()
+        return cursor.fetchone()[0]
     finally:
         cnn.close()

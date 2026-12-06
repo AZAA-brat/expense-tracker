@@ -1,7 +1,8 @@
 from aiogram.types import InlineKeyboardMarkup
+from aiogram.enums import ButtonStyle
 from aiogram import types
-from utils.callbacks import ReportsCB, ChartsCB, ExpenseListCB
-from utils.phrases import DAY, WEEK, MONTH, YEAR, PIE, LINE
+from utils.callbacks import ReportsCB, ChartsCB, ExpenseListCB, CategoryConfirmCB
+from utils.phrases import DAY, WEEK, MONTH, YEAR, PIE, LINE, YES, NO
 
 reports_kb = InlineKeyboardMarkup(inline_keyboard=[
     [types.InlineKeyboardButton(text=DAY, callback_data=ReportsCB(period="day").pack()),
@@ -22,3 +23,8 @@ expense_period_kb = InlineKeyboardMarkup(inline_keyboard=[
     types.InlineKeyboardButton(text=YEAR, callback_data=ExpenseListCB(period="year").pack())]
 ]
 )
+def confirmation_kb(category_id):
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [types.InlineKeyboardButton(text=YES, callback_data=CategoryConfirmCB(category_id=category_id, action="yes").pack(), style=ButtonStyle.SUCCESS),
+         types.InlineKeyboardButton(text=NO, callback_data=CategoryConfirmCB(category_id=category_id, action="no").pack(), style=ButtonStyle.DANGER)]
+    ])
