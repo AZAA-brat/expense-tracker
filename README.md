@@ -31,7 +31,33 @@
 - [pillow] (https://github.com/python-pillow/Pillow) to send the image
 
 ## Screenshots
-<img src="![main.page.png](Screenshots/main.page.png)">
+**Main page:**
+
+![Main page](Screenshots/main.page.png)
+
+**Categories:**
+
+![Categories](Screenshots/Categories.png)
+
+**Expenses:**
+
+![Expenses](Screenshots/Expenses.png)
+
+**Adding expense:**
+
+![Adding expense](Screenshots/Add_expense.png)
+
+**Adding category:**
+
+![Adding category](Screenshots/Add_category.png)
+
+**Reports:**
+
+[Reports](Screenshots/Reports.png)
+
+**Charts:**
+
+[Charts](Screenshots/Charts.png)
 
 ## Project Structure
 
@@ -77,6 +103,7 @@ expense-tracker/
 │   │   └── func_kbs.py                # Kb_builders
 │   ├── inline.py                      # Inline keyboards
 │   └── reply.py                       # Reply keyboard
+├── Screenshots/                       # Folder where images for readme live
 ├── storage/                           # Whole database
 │   ├── categories/                    # Categories table flow
 │   │   ├── add.py                     # Adds category
