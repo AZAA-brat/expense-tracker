@@ -30,10 +30,108 @@
 - [Bytesio] keeps the data in an in-memory bytes buffer.
 - [pillow] (https://github.com/python-pillow/Pillow) to send the image
 
+## Screenshots
+<img src="![main.page.png](Screenshots/main.page.png)">
+
 ## Project Structure
 
 ```
 expense-tracker/
-├── function/
-│
+├── function/                          # Folder of all functions for handlers
+│   ├── charts/                        # Subfolder for creating charts
+│   │   ├── for_line.py                # Creates .png for line graphs
+│   │   └── for_pie.py                 # Creates .png for pie charts
+│   ├── views/                         # Subfolder which sends kb_builder
+│   │   ├── for_categories.py          # Shows categories as inline_kb
+│   │   └── for_expenses.py            # Categories for creating expense
+│   ├── period.py                      # Function which gets current time
+│   └── rate.py                        # Gets current CBU rate
+├── handlers/                          # Folder of all handlers
+│   ├── category/                      # Subfolder for categories flow
+│   │   ├── abort.py                   # Cancels deletion of category
+│   │   ├── categories.py              # Shows all categories
+│   │   ├── d_category.py              # Deletes category
+│   │   ├── prepare.py                 # Entry for deleting category
+│   │   └── s_category.py              # Adds categories
+│   ├── charts/                        # Subfolder which handles charts 
+│   │   ├── charts_entry.py            # Sends choice_kb for charts
+│   │   ├── kinds.py                   # Sends period_kb for both of charts
+│   │   └── line_graph.py              # Sends line or pie chart
+│   ├── expenses/                      # Subfolder of expenses flow
+│   │   ├── configuration              # Subsubfolder of editing and deleting
+│   │   │   ├── deletor.py             # deletes expense
+│   │   │   ├── editor.py              # edits expense
+│   │   │   ├── expense_period.py      # four period choices
+│   │   │   ├── finish.py              # finished edit or deleting
+│   │   │   └── period_handler.py      # handler which handles periods
+│   │   ├── amount_handler.py          # saves amount of expense
+│   │   ├── category_handler.py        # saves category where expense goes
+│   │   ├── entry.py                   # entry point where expenses added
+│   │   └── name_handler.py            # saves name of the expense
+│   ├── reports/                       # Subfolder which deals with reports
+│   │   ├── entry_level.py             # Sends period_kb 
+│   │   └── periods.py                 # Handles period_kb and sends report
+│   └── start.py                       # Handler where everything begins
+├── keyboards/                         # Folder which stores keyboards
+│   ├── funcs/                         # Subfolder which stores builders
+│   │   └── func_kbs.py                # Kb_builders
+│   ├── inline.py                      # Inline keyboards
+│   └── reply.py                       # Reply keyboard
+├── storage/                           # Whole database
+│   ├── categories/                    # Categories table flow
+│   │   ├── add.py                     # Adds category
+│   │   ├── count.py                   # Counts all categories
+│   │   ├── delete.py                  # Deletes one category
+│   │   ├── get.py                     # Gets all categories
+│   │   ├── get_one.py                 # Gets one category
+│   │   └── list.py                    # Lists all categories
+│   ├── expenses/                      # Expenses table flow
+│   │   ├── add.py                     # Adds expense
+│   │   ├── delete.py                  # Deletes expense
+│   │   ├── get.py                     # Gets all expenses
+│   │   ├── list.py                    # Lists all expenses
+│   │   └── update.py                  # Updates expense
+│   ├── reports/                       # Subfolder for reports
+│   │   ├── category.py                # Pie chart (by category)
+│   │   ├── day.py                     # Gets daily expense logs
+│   │   └── total.py                   # Gets all expense logs
+│   ├── scheme/                        # Subfolder of db and pragma key
+│   │   ├── connection.py              # Pragma key, used in all db funcs
+│   │   └── database.py                # File which creates db
+│   ├── users/                         # Subfolder of users flow
+│   │   ├── get.py                     # Gets username
+│   │   ├── get_or_create.py           # Gets or creates user
+│   │   └── update.py                  # Updates user 
+├── utils/                             # Folder of reusable components
+│   ├── callbacks.py                   # Callback classes for inline_kb
+│   ├── config.py                      # Bot, dp, logger and utc live there
+│   ├── logging_config.py              # Function which logs everything 
+│   ├── phrases.py                     # Phrases for tg bot
+│   └── states.py                      # FSM states 
+├── .env.example                       # How .env variable should look like
+├── .gitignore                         # You know what this for
+├── bot.py                             # Main file which starts the bot
+├── README.md                          # Project description
+└── requirements.txt                   # All requirements
 ```
+
+## Setup
+
+**1. Prerequisites:** Python 3.10 or newer, and aiogram 3.14 for colourful buttons
+
+**2. Clone the Repository:**
+``` shell
+git clone https://github.com/AZAA-brat/expense-tracker
+cd expense-tracker
+```
+**3. Install Dependencies:**
+```
+pip install -r requirements.txt
+```
+**4. Create a `.env` file in the project root:** 
+`.env` token variable is in `.env.example`
+
+## Notes
+
+- Never commit `.env` and `tracker.db`, It Is excluded by `.gitignore`
+
