@@ -53,11 +53,11 @@
 
 **Reports:**
 
-[Reports](Screenshots/Reports.png)
+![Reports](Screenshots/Reports.png)
 
 **Charts:**
 
-[Charts](Screenshots/Charts.png)
+![Charts](Screenshots/Charts.png)
 
 ## Project Structure
 
