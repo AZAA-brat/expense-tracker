@@ -46,3 +46,5 @@ WARNING_CATEGORY_HAS_EXPENSES = (
     "Deleting the category will permanently delete them too. Continue?"
 )
 CANCELLED_DELETE = "<b>Deletion cancelled</b>"
+ACCESS_GRANTED = "<b>Access granted!</b>"
+ACCESS_NOT_GRANTED = "<i>This bot can only be used by admin!</i>"
