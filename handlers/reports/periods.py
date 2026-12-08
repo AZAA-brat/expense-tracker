@@ -18,13 +18,13 @@ async def handle_reports_choice(callback: CallbackQuery, callback_data: ReportsC
 
     start_utc, end_utc = period["start_utc"], period["end_utc"]
     start_local, end_local = period["start_local"], period["end_local"]
-    totals = total_by_period(start_utc, end_utc)
+    totals = total_by_period(callback.from_user.id, start_utc, end_utc)
 
     if totals["total_expense"] == 0 and totals["total_usd"] == 0:
         await callback.message.answer("No expenses in this period.")
         return
 
-    day_rows = totals_by_day(start_utc, end_utc)
+    day_rows = totals_by_day(callback.from_user.id, start_utc, end_utc)
 
     lines = [
         f"📅 {start_local} — {end_local}",

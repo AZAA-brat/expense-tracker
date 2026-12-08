@@ -18,7 +18,7 @@ async def handle_configurational_choice(callback: CallbackQuery, callback_data: 
         logger.error("Incorrect values")
         await callback.message.answer(GENERICERROR, parse_mode="HTML")
         return
-    expenses = list_expenses(bounds["start_utc"], bounds["end_utc"])
+    expenses = list_expenses(callback.from_user.id, bounds["start_utc"], bounds["end_utc"])
     if not expenses:
         await callback.message.answer(NO_EXPENSES, parse_mode="HTML")
         return

@@ -5,7 +5,7 @@ from utils.phrases import NO_CATEGORIES, CATEGORY_CHOICE
 from utils.callbacks import CategoryCB
 
 async def show_category_for_expenses(message: Message) -> None:
-    categories = list_categories()
+    categories = list_categories(message.from_user.id)
     builder = InlineKeyboardBuilder()
     if not categories:
         await message.answer(NO_CATEGORIES)

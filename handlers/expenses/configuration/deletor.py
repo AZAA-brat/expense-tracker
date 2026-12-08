@@ -9,7 +9,7 @@ router = Router()
 async def expense_deletor(callback: CallbackQuery, callback_data: ExpenseCB):
     await callback.answer()
     expense_id = callback_data.expense_id
-    deleted_expense = delete_expense(expense_id)
+    deleted_expense = delete_expense(callback.from_user.id, expense_id)
     if not deleted_expense:
         await callback.message.answer(ALREADY_DELETED, parse_mode="HTML")
         return

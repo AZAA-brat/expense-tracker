@@ -1,15 +1,15 @@
 from storage.scheme.connection import get_connection
 import sqlite3
 
-def add_category(category):
+def add_category(user_id, category):
     cnn = get_connection()
     try:
         cursor = cnn.execute(
             """
-            INSERT INTO categories(category)
-            VALUES (?)
+            INSERT INTO categories(user_id, category)
+            VALUES (?, ?)
             """,
-            (category,),
+            (user_id, category),
         )
         cnn.commit()
         return cursor.lastrowid

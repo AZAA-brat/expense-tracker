@@ -25,7 +25,7 @@ async def save_edited_amount(message: types.Message, state: FSMContext):
     data = await state.get_data()
     expense_id = data["expense_id"]
     try:
-        usd_amount = update_expense(new_expense=amount, expense_id=expense_id)
+        usd_amount = update_expense(user_id=message.from_user.id, new_expense=amount, expense_id=expense_id)
         if usd_amount is None:
             await message.answer(ALREADY_DELETED, parse_mode="HTML")
             return

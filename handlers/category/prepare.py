@@ -10,9 +10,9 @@ router = Router()
 async def prepare_to_delete(callback: CallbackQuery, callback_data: CategoryCB):
     await callback.answer()
     category_id = callback_data.category_id
-    count = count_category_expenses(category_id)
+    count = count_category_expenses(callback.from_user.id, category_id)
     if count == 0:
-        deleted = delete_category(category_id)
+        deleted = delete_category(callback.from_user.id, category_id)
         if deleted:
             await callback.message.answer(
                 SUCCESSFULLY_DELETED_CATEGORY, parse_mode="HTML"

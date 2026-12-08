@@ -18,7 +18,7 @@ async def process_category_name(message: types.Message, state: FSMContext):
         await message.answer(CATEGORY_NAME_EMPTY)
         return
 
-    category_id = add_category(category_name)
+    category_id = add_category(message.from_user.id, category_name)
 
     if category_id is None:
         await message.answer(CATEGORY_ALREADY_EXISTS)

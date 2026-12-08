@@ -8,12 +8,12 @@ import math
 from aiogram.fsm.context import FSMContext
 from aiogram import types, F, Router
 from utils.states import ExpenseState
-from utils.phrases import INVALID_NUMBER, EMPTY_INPUT_MESSAGE, TIMEOUT_ERROR, INTEGRITYERROR
+from utils.phrases import INVALID_NUMBER, EMPTY_INPUT_MESSAGE, TIMEOUT_ERROR, INTEGRITYERROR, CATEGORY_ALREADY_DELETED
 router = Router()
 
 @router.message(ExpenseState.entering_amount, F.text)
 async def save_amount(message: types.Message, state: FSMContext):
-    raw_amount = message.text.strip().replace(" ", "").replace(",", "").replace(".", "")
+    raw_amount = message.text.strip().replace(" ", "").replace(",", "")
     try:
         amount = float(raw_amount)
     except ValueError:
@@ -29,7 +29,7 @@ async def save_amount(message: types.Message, state: FSMContext):
     category_id = data["category_id"]
     name = data["name"]
     date = datetime.now(SAMARKAND).date()
-    category_name = get_one_category(category_id)
+    category_name = get_one_category(message.from_user.id, category_id)
     try:
         rate = get_cbu_rate(date)
     except RuntimeError:
@@ -37,13 +37,17 @@ async def save_amount(message: types.Message, state: FSMContext):
         await message.answer(TIMEOUT_ERROR, parse_mode="HTML")
         return
     try:
-        add_expense(category_id, amount, rate, name)
+        expense_id = add_expense(message.from_user.id, category_id, amount, rate, name)
     except ValueError:
         await message.answer(INVALID_NUMBER, parse_mode="HTML")
         return
     except sqlite3.IntegrityError:
         logger.error("Couldn't save data to database", exc_info=True)
         await message.answer(INTEGRITYERROR, parse_mode="HTML")
+        return
+    if expense_id is None:
+        await state.clear()
+        await message.answer(CATEGORY_ALREADY_DELETED, parse_mode="HTML")
         return
     usd = amount / rate
     usd_amount = round(usd, 2)

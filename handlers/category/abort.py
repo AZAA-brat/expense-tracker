@@ -7,4 +7,4 @@ router = Router()
 @router.callback_query(CategoryConfirmCB.filter(F.action == "no"))
 async def cancel_delete(callback: CallbackQuery):
     await callback.answer("Cancelled")
-    await callback.messxage.edit_text(CANCELLED_DELETE, parse_mode="HTML")
+    await callback.message.edit_text(CANCELLED_DELETE, parse_mode="HTML")

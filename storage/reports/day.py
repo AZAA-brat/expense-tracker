@@ -1,6 +1,6 @@
 from storage.scheme.connection import get_connection
 
-def totals_by_day(start, end):
+def totals_by_day(user_id, start, end):
     cnn = get_connection()
     try:
         rows = cnn.execute(
@@ -10,11 +10,11 @@ def totals_by_day(start, end):
                 SUM(expense) AS total_expense,
                 ROUND(SUM(usd_amount), 2) AS total_usd
             FROM expenses
-            WHERE created_at >= ? AND created_at < ?
+            WHERE user_id = ? AND created_at >= ? AND created_at < ?
             GROUP BY date(created_at, '+5 hours')
             ORDER BY day
             """,
-            (start, end),
+            (user_id, start, end),
         ).fetchall()
     finally:
         cnn.close()

@@ -1,6 +1,6 @@
 from storage.scheme.connection import get_connection
 
-def list_expenses(start, end):
+def list_expenses(user_id, start, end):
     query = """
     SELECT
         e.id AS e_id,
@@ -12,13 +12,14 @@ def list_expenses(start, end):
     FROM expenses AS e
     LEFT JOIN categories AS c
         ON e.category_id = c.id
-    WHERE e.created_at >= ?
+    WHERE e.user_id = ?
+      AND e.created_at >= ?
       AND e.created_at < ?
     ORDER BY e.created_at
     """
     cnn = get_connection()
     try:
-        cursor = cnn.execute(query, (start, end))
+        cursor = cnn.execute(query, (user_id, start, end))
         return cursor.fetchall()
     finally:
         cnn.close()

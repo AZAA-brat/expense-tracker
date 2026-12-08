@@ -23,9 +23,9 @@ async def handle_period_chart(callback: CallbackQuery, callback_data: PeriodCB):
         return
     start, end = bounds["start_utc"], bounds["end_utc"]
     if kind == "line":
-        rows, draw, name = totals_by_day(start, end), draw_line_chart, "line.png"
+        rows, draw, name = totals_by_day(callback.from_user.id, start, end), draw_line_chart, "line.png"
     elif kind == "pie":
-        rows, draw, name = totals_by_category(start, end), draw_pie_chart, "pie.png"
+        rows, draw, name = totals_by_category(callback.from_user.id, start, end), draw_pie_chart, "pie.png"
     else:
         logger.error("Unknown chart kind: kind=%r", kind)
         await callback.message.answer(GENERICERROR, parse_mode="HTML")

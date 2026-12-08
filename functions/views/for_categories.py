@@ -3,8 +3,8 @@ from aiogram.types import Message
 from keyboards.funcs.func_kbs import categories_list_kb
 from utils.phrases import NO_CATEGORIES, CATEGORY_LIST
 
-async def show_category(message: Message) -> None:
-    categories = list_categories()
+async def show_category(message: Message, user_id: int) -> None:
+    categories = list_categories(user_id)
     if not categories:
         await message.answer(NO_CATEGORIES)
         return
