@@ -1,0 +1,15 @@
+.env
+.git
+.gitignore
+.idea
+.venv
+venv
+__pycache__/
+**/__pycache__/
+*.pyc
+*.db
+*.db-journal
+.DS_Store
+Screenshots
+README.md
+Deploy

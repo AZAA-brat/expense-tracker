@@ -63,6 +63,9 @@
 
 ```
 expense-tracker/
+├── Deploy/                            # For deployment
+│   ├── Dockerfile.py                  # For railway to deploy
+│   └── Dockerfile.dockerignore.py     # Ignores private credentials
 ├── function/                          # Folder of all functions for handlers
 │   ├── charts/                        # Subfolder for creating charts
 │   │   ├── for_line.py                # Creates .png for line graphs
