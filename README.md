@@ -13,10 +13,9 @@
 - **Line graph:** Overview by period
 - **UZS-USD from actual CBU rate:** Bot uses real rate from CBU(Central Bank of Uzbekistan)
 - **Colourful Inline Buttons:** Deletion or editing expense/category will have colourful inline buttons
-
+- **Bold and Italian fonts:** Almost every text is in html code and turned into bold or italian font 
 ## Limitations
 
-- This bot is for one user only: because database is paired in the way that everybody can see anyone's expense 
 - You can only enter the expense amount in UZS 
 
 ## Tech Stack
@@ -100,7 +99,8 @@ expense-tracker/
 │   ├── reports/                       # Subfolder which deals with reports
 │   │   ├── entry_level.py             # Sends period_kb 
 │   │   └── periods.py                 # Handles period_kb and sends report
-│   └── start.py                       # Handler where everything begins
+│   ├── admin.py                       # Handler where everything begins
+│   └── start.py                       # Handler which triggers if I am admin
 ├── keyboards/                         # Folder which stores keyboards
 │   ├── funcs/                         # Subfolder which stores builders
 │   │   └── func_kbs.py                # Kb_builders
@@ -159,9 +159,25 @@ cd expense-tracker
 pip install -r requirements.txt
 ```
 **4. Create a `.env` file in the project root:** 
-`.env` token variable is in `.env.example`
+`.env` token variables are in `.env.example`
+
+**5. Get your tokens:**
+`BOT_TOKEN:` Get it from ([@BotFather](https://t.me/BotFather))
+`ADMIN_ID:` Get if from [@userinfobot](https://t.me/userinfobot)
 
 ## Notes
 
 - Never commit `.env` and `tracker.db`, It Is excluded by `.gitignore`
 
+## Deployment
+
+This bot is deployed on railway and If you want to deploy this bot too, follow these rules:
+
+On Railway:
+1. Create a new project from your GitHub repo. (Pushing these files means a commit, which I haven't made.)
+2. Under Variables, add:
+   - RAILWAY_DOCKERFILE_PATH = Deploy/Dockerfile
+   - BOT_TOKEN = your token
+   - ADMIN_ID = your Telegram user_id (only this user can use the bot)
+3. Add a volume with mount path /data. Without it, the database is wiped on every redeploy or restart.
+4. Keep it to one replica. Two copies of the bot polling Telegram at once cause conflict errors.

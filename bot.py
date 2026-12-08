@@ -4,6 +4,7 @@ from utils.config import bot, dp
 from utils.logging_config import setup_logger
 import asyncio
 from storage.scheme.database import init_db
+import handlers.admin as admin
 import handlers.start as start
 import handlers.category.s_category as category
 import handlers.category.categories as categories
@@ -26,7 +27,7 @@ import handlers.expenses.configuration.editor as editor
 import handlers.expenses.configuration.finish as finish
 init_db()
 setup_logger()
-dp.include_routers(start.router, category.router, categories.router, prepare.router, d_category.router, abort.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router, line_graph.router, expense_period.router, period_handler.router, deletor.router, editor.router, finish.router)
+dp.include_routers(admin.router, start.router, category.router, categories.router, prepare.router, d_category.router, abort.router, entry.router, category_handler.router, name_handler.router, amount_handler.router, entry_level.router, periods.router, charts_entry.router, kinds.router, line_graph.router, expense_period.router, period_handler.router, deletor.router, editor.router, finish.router)
 
 async def main():
     await dp.start_polling(bot)

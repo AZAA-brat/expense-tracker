@@ -9,6 +9,7 @@ CBU_URL = "https://cbu.uz/en/arkhiv-kursov-valyut/json/{currency}/{date}/"
 SAMARKAND = ZoneInfo("Asia/Tashkent")
 DB_PATH = os.getenv("DB_PATH", "tracker.db")
 bot_token = os.getenv("BOT_TOKEN")
+ADMIN_ID = int(os.getenv("ADMIN_ID") or 0)  # 0 = nobody is admin
 logger = logging.getLogger(__name__)
 bot = Bot(token=bot_token)
 dp = Dispatcher()
