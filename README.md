@@ -174,7 +174,7 @@ pip install -r requirements.txt
 This bot is deployed on railway and If you want to deploy this bot too, follow these rules:
 
 On Railway:
-1. Create a new project from your GitHub repo. (Pushing these files means a commit, which I haven't made.)
+1. Create a new project from your GitHub repo.
 2. Under Variables, add:
    - RAILWAY_DOCKERFILE_PATH = Deploy/Dockerfile
    - BOT_TOKEN = your token
